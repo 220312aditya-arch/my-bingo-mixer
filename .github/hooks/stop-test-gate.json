@@ -1,0 +1,15 @@
+{
+  "name": "stop-test-gate",
+  "description": "Run project tests and prevent the agent from finishing if any test fails.",
+  "schema_version": "1.0",
+  "run": {
+    "command": "npm test",
+    "cwd": "",
+    "timeout_seconds": 0
+  },
+  "blocking": true,
+  "on_failure": {
+    "message": "Unit tests failed — agent halted. Fix tests before continuing.",
+    "propagate_exit_code": true
+  }
+}
