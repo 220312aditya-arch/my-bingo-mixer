@@ -8,15 +8,17 @@ interface BingoSquareProps {
 
 export function BingoSquare({ square, isWinning, onClick }: BingoSquareProps) {
   const baseClasses =
-    'relative flex items-center justify-center p-1 text-center border border-gray-300 rounded transition-all duration-150 select-none min-h-[60px] text-xs leading-tight';
+    'relative flex h-full min-h-[80px] items-center justify-center rounded-[1.5rem] border text-center text-sm leading-tight transition duration-200 ease-out select-none p-3';
 
   const stateClasses = square.isMarked
     ? isWinning
-      ? 'bg-amber-200 border-amber-400 text-amber-900'
-      : 'bg-marked border-marked-border text-green-800'
-    : 'bg-white text-gray-700 active:bg-gray-100';
+      ? 'border-amber-300/80 bg-[linear-gradient(135deg,rgba(255,230,109,0.26),rgba(255,238,180,0.10))] text-amber-950 shadow-[0_20px_40px_rgba(255,206,108,0.20)]'
+      : 'border-marked-border bg-marked text-white shadow-[0_12px_30px_rgba(140,92,246,0.22)]'
+    : 'border-white/10 bg-[rgba(255,255,255,0.06)] text-slate-100 hover:border-accent hover:bg-[rgba(255,110,230,0.12)]';
 
-  const freeSpaceClasses = square.isFreeSpace ? 'font-bold text-sm' : '';
+  const freeSpaceClasses = square.isFreeSpace
+    ? 'bg-[rgba(255,255,255,0.14)] border-accent-light text-white font-semibold tracking-[0.04em] uppercase'
+    : '';
 
   return (
     <button
@@ -26,9 +28,11 @@ export function BingoSquare({ square, isWinning, onClick }: BingoSquareProps) {
       aria-pressed={square.isMarked}
       aria-label={square.isFreeSpace ? 'Free space' : square.text}
     >
-      <span className="wrap-break-word hyphens-auto">{square.text}</span>
+      <span className="break-words hyphens-auto">{square.text}</span>
       {square.isMarked && !square.isFreeSpace && (
-        <span className="absolute top-0.5 right-0.5 text-green-600 text-xs">✓</span>
+        <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-pink-700">
+          ✓
+        </span>
       )}
     </button>
   );

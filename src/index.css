@@ -1,21 +1,41 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-accent: #2563eb;
-  --color-accent-light: #3b82f6;
-  --color-marked: #dcfce7;
-  --color-marked-border: #22c55e;
-  --color-bingo: #fbbf24;
+  --color-bg: #0b0a1f;
+  --color-surface: rgba(255,255,255,0.08);
+  --color-surface-strong: rgba(255,255,255,0.14);
+  --color-border: rgba(255,255,255,0.14);
+  --color-accent: #ff6ee6;
+  --color-accent-light: #8b5cf6;
+  --color-accent-soft: #f0abfc;
+  --color-text: #f8f7ff;
+  --color-muted: #c8baff;
+  --color-marked: rgba(146, 0, 255, 0.18);
+  --color-marked-border: #c084fc;
+  --color-bingo: #ffe66d;
+  --color-shadow: 0 30px 90px rgba(8, 4, 36, 0.45);
 }
 
-html,
-body,
-#root {
-  height: 100%;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  -webkit-tap-highlight-color: transparent;
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    color: var(--color-text);
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--color-bg);
+    background-image: radial-gradient(circle at top left, rgba(255,110,230,0.16), transparent 28%),
+      radial-gradient(circle at 80% 10%, rgba(139,92,246,0.14), transparent 18%),
+      radial-gradient(circle at 20% 90%, rgba(79,70,229,0.12), transparent 20%),
+      linear-gradient(180deg, #120d29 0%, #09060f 100%);
+    -webkit-tap-highlight-color: transparent;
+  }
 }
